@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>RammingCollisions</AssemblyName>
+    <RootNamespace>RammingCollisions</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+  </PropertyGroup>
+  <!-- Listed one by one: the order of the files is part of a reproducible build. -->
+  <ItemGroup>
+    <Compile Include="AiRam.cs" />
+    <Compile Include="AnchorChainEntry.cs" />
+    <Compile Include="Damage.cs" />
+    <Compile Include="Hull.cs" />
+    <Compile Include="Patches.cs" />
+    <Compile Include="Plugin.cs" />
+    <Compile Include="RamApi.cs" />
+    <Compile Include="RamJobs.cs" />
+    <Compile Include="RamWeapon.cs" />
+    <Compile Include="Runner.cs" />
+    <Compile Include="Sat.cs" />
+    <Compile Include="ShipCollisions.cs" />
+    <Compile Include="ShipSpecs.cs" />
+    <Compile Include="SinkIntegration.cs" />
+    <Compile Include="Ui.cs" />
+  </ItemGroup>
+</Project>
