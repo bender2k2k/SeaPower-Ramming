@@ -13,7 +13,7 @@ namespace RammingCollisions
     {
         public const string Guid = "com.silvio.seapower.ramming";
         public const string Name = "Ramming & Collisions";
-        public const string Version = "1.1.4";
+        public const string Version = "1.1.5";
 
         internal static ManualLogSource L;
         internal static Harmony H;

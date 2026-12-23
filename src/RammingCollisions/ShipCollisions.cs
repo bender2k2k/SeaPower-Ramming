@@ -28,6 +28,7 @@ namespace RammingCollisions
             public double LastContact = -1e9;
             public double LastIgnore = -1e9;
             public bool InContact;
+            public double SuspendedUntil = -1e9;
         }
 
         private static readonly Dictionary<ObjectBase, Motion> Motions = new Dictionary<ObjectBase, Motion>();
@@ -47,6 +48,17 @@ namespace RammingCollisions
             int ia = a.GetInstanceID(), ib = b.GetInstanceID();
             if (ia > ib) { int t = ia; ia = ib; ib = t; }
             return ((long)ia << 32) ^ (uint)ib;
+        }
+
+        private const float MaxSuspend = 60f;
+
+        internal static bool Suspend(ObjectBase a, ObjectBase b, float seconds)
+        {
+            if (a == null || b == null || a == b) return false;
+            long k = Key(a, b);
+            if (!Pairs.TryGetValue(k, out var pr)) { pr = new Pair(); Pairs[k] = pr; }
+            pr.SuspendedUntil = GameTime.missionElapsedTime + Mathf.Clamp(seconds, 0f, MaxSuspend);
+            return true;
         }
 
         public static void FixedStep(float dt)
@@ -78,6 +90,12 @@ namespace RammingCollisions
                     long k = Key(a, b);
                     if (!Pairs.TryGetValue(k, out var pr)) { pr = new Pair(); Pairs[k] = pr; }
                     if (now - pr.LastIgnore > 0.5 || now < pr.LastIgnore) { IgnorePhysX(a, b); pr.LastIgnore = now; }
+                    if (pr.SuspendedUntil > now)
+                    {
+                        // held together by another mod: no push, no damage; still "in contact", so letting go is not a new impact
+                        if (pr.SuspendedUntil - now > MaxSuspend) pr.SuspendedUntil = -1e9; // clock went back (another mission)
+                        else { pr.InContact = true; pr.LastContact = now; continue; }
+                    }
                     if (ba.YMax < bb.YMin || bb.YMax < ba.YMin) { pr.InContact = false; continue; }
                     if (!Sat.Overlap(ba, bb, out var n, out var depth, out var cp)) { if (now - pr.LastContact > 2.0) pr.InContact = false; continue; }
                     Resolve(a, ha, ba, b, hb, bb, n, depth, cp, pr, now, dt);

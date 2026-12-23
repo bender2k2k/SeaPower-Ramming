@@ -26,6 +26,12 @@ namespace RammingCollisions
 
         public static bool CanRam(ObjectBase rammer, ObjectBase target) => RamJobs.CanRam(rammer) && RamJobs.CanBeRammed(rammer, target);
 
+        /// <summary>
+        /// The two ships do not collide with each other for this many game seconds (since 1.1.5). For ships made fast together,
+        /// e.g. grappled for a boarding: call it again before it runs out. It says nothing about collisions with other ships.
+        /// </summary>
+        public static bool SuspendCollision(ObjectBase a, ObjectBase b, float seconds) => ShipCollisions.Suspend(a, b, seconds);
+
         /// <summary>Raised after every ship collision: (a, b, energy MJ). Harmless bumps included.</summary>
         public static event Action<ObjectBase, ObjectBase, float> Collision
         {

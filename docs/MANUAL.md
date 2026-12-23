@@ -1,4 +1,4 @@
-# Ramming & Collisions 1.1.4 for Sea Power
+# Ramming & Collisions 1.1.5 for Sea Power
 
 Solid hulls, collision damage and a Ram order for vessels and submarines.
 
@@ -110,6 +110,10 @@ New setting: `[Collisions] CollisionFires` (default false).
 - The hull outline is clamped to the `Beam` declared in `[General]` when the model measures wider (oars, rigging, crew).
 - Two rams meeting bow to bow: no ram bonus, but each bow takes √RamFactor times the other's power.
 - API: `HoldCourse(rammer, seconds)` keeps the rammer on her present course instead of re-aiming.
+
+## 1.1.5 changes
+
+- New for other mods: `RamApi.SuspendCollision(a, b, seconds)`. Two ships made fast together (Boarding Parties 1.3) no longer push and turn each other.
 
 ## 1.1.4 changes
 - Merchantmen are never sent to ram (`AiRam.IsMerchant`): `[AI] Role=Cargo` or `Civilian` in the unit's ini, or a ship built with no weapon systems and no ram (`RamFactor` <= 1, no `RamWeapon`). Warships with no ammunition left still ram.

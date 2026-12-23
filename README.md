@@ -3,7 +3,7 @@
 Solid hulls, collision damage and a Ram order for vessels and submarines in Sea Power.
 
 - **Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3840587254
-- **Version:** 1.1.4
+- **Version:** 1.1.5
 - **Requires:** Anchor Chain
 - **Manual:** [docs/MANUAL.md](docs/MANUAL.md)
 
