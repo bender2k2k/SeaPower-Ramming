@@ -12,7 +12,7 @@ Solid hulls, collision damage and a Ram order for vessels and submarines.
 ## Requirements
 
 - Anchor Chain and its preloader (the preloader is not installed by the Workshop).
-- Sea Power 0.9.2.
+- Sea Power 0.9.3.
 - Optional: Sinking Variety 0.4.1 or later, for ships breaking in two when rammed amidships.
 
 ## Installation
