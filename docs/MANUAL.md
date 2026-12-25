@@ -1,5 +1,7 @@
 # Ramming & Collisions 1.1.5 for Sea Power
 
+Source code: https://github.com/bender2k2k/SeaPower-Ramming
+
 Solid hulls, collision damage and a Ram order for vessels and submarines.
 
 ## Files
